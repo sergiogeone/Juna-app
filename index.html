@@ -1,0 +1,966 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Juna — la vida en casa, entre los dos</title>
+<meta name="theme-color" content="#f7c8c4">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon.svg">
+<style>
+:root{--ink:#1c1917;--muted:#8a7f78;--card:rgba(255,255,255,.88);--terra:#c2410c;--magenta:#c2185b;--pink:#e11d63;--line:#f1e4dc;--radius:28px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink);min-height:100dvh;
+background:
+ radial-gradient(60% 45% at 12% 0%,rgba(251,191,140,.75),transparent 70%),
+ radial-gradient(55% 45% at 92% 8%,rgba(249,168,212,.65),transparent 70%),
+ radial-gradient(65% 55% at 85% 95%,rgba(196,181,253,.6),transparent 70%),
+ radial-gradient(50% 40% at 5% 92%,rgba(254,215,170,.7),transparent 70%),
+ linear-gradient(160deg,#fdf3ec,#fdeef2 55%,#efe9fb);background-attachment:fixed}
+main{max-width:560px;margin:0 auto;padding:26px 18px 130px}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:42px;line-height:1.05;margin:8px 0 4px}
+h2{font-family:Georgia,serif;font-weight:500;font-size:27px;margin:26px 0 12px}
+h3{font-size:16px;margin:0 0 6px}
+.italic{font-family:Georgia,serif;font-style:italic;color:var(--magenta)}
+.date{color:var(--muted);font-size:14px;text-transform:capitalize}
+.card{background:var(--card);border-radius:var(--radius);padding:20px;margin:14px 0;backdrop-filter:blur(8px)}
+.muted{color:var(--muted);font-size:14px}
+.row{display:flex;align-items:center;gap:12px}
+.grow{flex:1;min-width:0}
+.avatars{display:flex;align-items:center;margin:18px 0 6px}
+.avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(140deg,#fbd9b8,#f9a8d4);display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-style:italic;font-size:28px;border:3px solid #fff}
+.avatar.b{margin-left:-18px;background:linear-gradient(140deg,#d9ccf5,#fbcfe8)}
+.avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.heart{color:var(--pink);font-size:22px;margin-left:-12px;z-index:1}
+.section-head{display:flex;align-items:center;gap:10px;margin:26px 0 12px}
+.section-head h2{margin:0;flex:1}
+.page-head{display:flex;align-items:center;gap:10px}
+.page-head h1{flex:1}
+.addbtn{background:#17120f;color:#fff;border:0;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.stat{background:var(--card);border-radius:22px;padding:16px 10px;text-align:center}
+.stat b{font-family:Georgia,serif;font-size:30px;font-weight:500;display:block}
+.stat span{color:var(--muted);font-size:12px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:6px 2px;scrollbar-width:none}
+.chip{border:0;background:rgba(255,255,255,.8);color:var(--ink);border-radius:999px;padding:9px 16px;font-size:14px;white-space:nowrap;cursor:pointer}
+.chip.on{background:var(--ink);color:#fff}
+.check{width:30px;height:30px;flex:0 0 30px;border-radius:50%;border:2px solid #d8c9c0;background:#fff;cursor:pointer;font-size:16px;color:#fff;line-height:1}
+.check.done{background:var(--pink);border-color:var(--pink)}
+.task{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line)}
+.task:last-child{border-bottom:0}
+.done-title{text-decoration:line-through;color:var(--muted)}
+.tag{font-size:12px;color:var(--muted)}
+.tag .alta{color:var(--pink);font-weight:700}
+.fab{position:fixed;right:20px;bottom:104px;z-index:5;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:16px 22px;font-size:16px;box-shadow:0 12px 28px rgba(28,25,23,.25);cursor:pointer}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:5;width:min(540px,calc(100% - 24px));background:rgba(255,255,255,.9);backdrop-filter:blur(12px);border-radius:999px;display:flex;padding:8px;box-shadow:0 10px 30px rgba(120,80,80,.15)}
+nav button{flex:1;border:0;background:transparent;border-radius:999px;padding:9px 1px;font-size:11px;color:var(--muted);cursor:pointer}
+nav button .ic{display:block;font-size:20px;line-height:1.1}
+nav button.on{background:var(--ink);color:#fff}
+input,select,textarea{width:100%;border:1px solid var(--line);background:#fff;border-radius:16px;padding:13px 15px;font-size:16px;margin:6px 0 12px;font-family:inherit}
+label{font-size:14px;color:var(--muted)}
+.btn{background:var(--ink);color:#fff;border:0;border-radius:999px;padding:15px 24px;font-size:16px;width:100%;cursor:pointer;margin:8px 0}
+.btn.soft{background:rgba(255,255,255,.85);color:var(--ink)}
+.btn.danger{background:#fff;color:#b91c1c}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.listcard{background:var(--card);border-radius:var(--radius);padding:18px;cursor:pointer;min-height:150px}
+.listcard ul{margin:10px 0 0;padding:0;list-style:none;color:var(--muted);font-size:14px}
+.listcard li{padding:3px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.progress{height:10px;background:#f3e2da;border-radius:99px;overflow:hidden;margin:10px 0}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,var(--pink));border-radius:99px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.cal .dow{color:var(--muted);font-size:12px;padding:6px 0;text-align:center}
+.cal .day{cursor:pointer;min-height:66px;display:flex;flex-direction:column;align-items:stretch;gap:2px;border-radius:12px;font-size:14px;padding:3px 2px;overflow:hidden}
+.cal .day:active{background:rgba(0,0,0,.05)}
+.cal .daynum{align-self:center;width:24px;height:24px;display:flex;align-items:center;justify-content:center;border-radius:50%}
+.cal .today .daynum{background:var(--ink);color:#fff;font-weight:700}
+.cal .ev{font-size:9.5px;line-height:1.25;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:5px;padding:1px 3px;background:rgba(194,65,12,.12)}
+.cal .ev b{font-weight:700}
+.cal .more{font-size:9.5px;color:var(--muted);text-align:left;padding:0 3px}
+.modal{position:fixed;inset:0;background:rgba(60,35,35,.35);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#fffdfb;width:min(560px,100%);max-height:92dvh;overflow:auto;border-radius:32px 32px 0 0;padding:24px 22px calc(24px + env(safe-area-inset-bottom))}
+.composer{position:sticky;bottom:96px;display:flex;gap:8px;background:rgba(255,255,255,.95);border-radius:999px;padding:6px;box-shadow:0 10px 26px rgba(120,80,80,.18);margin-top:14px}
+.composer input{border:0;margin:0;flex:1;background:transparent}
+.composer button{background:var(--ink);color:#fff;border:0;border-radius:999px;width:48px;font-size:22px;cursor:pointer}
+.empty{text-align:center;color:var(--muted);padding:26px 14px}
+.empty .big{font-size:40px;display:block;margin-bottom:8px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:170px;z-index:30;background:var(--ink);color:#fff;border-radius:999px;padding:12px 20px;font-size:14px;max-width:92vw;text-align:center}
+.banner{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:20px;padding:14px 16px;font-size:14px;margin:14px 0}
+.code{font-family:ui-monospace,monospace;font-size:26px;letter-spacing:4px;text-align:center;background:#fff;border-radius:18px;padding:16px}
+.iconbtn{border:0;background:transparent;font-size:18px;cursor:pointer;color:var(--muted);padding:4px}
+.hidden{display:none!important}
+.skel{border-radius:14px;background:linear-gradient(100deg,rgba(0,0,0,.06) 40%,rgba(255,255,255,.75) 50%,rgba(0,0,0,.06) 60%);background-size:200% 100%;animation:skel 1.3s infinite}
+@keyframes skel{to{background-position:-200% 0}}
+.skel-line{height:16px;margin:12px 0}
+.skel-title{height:38px;width:65%;margin:14px 0}
+.skel-row{display:flex;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+.skel-row:last-child{border-bottom:0}
+.skel-dot{width:30px;height:30px;flex:0 0 30px;border-radius:50%}
+.skel-grow{flex:1}
+.updating{color:var(--muted);font-size:12px;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.choice{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:18px;padding:13px 15px;margin:8px 0;color:var(--ink);cursor:pointer}
+.choice input{width:auto;margin:3px 0 0}
+.choice small{display:block;color:var(--muted);margin-top:2px}
+
+@media (max-width:699px){
+  nav button{font-size:0;padding:11px 1px}
+  nav button .ic{font-size:22px}
+  .lists-grid{grid-template-columns:1fr}
+  .lists-grid .listcard{min-height:0;padding:16px 18px}
+  .lists-grid .listcard h3{margin:6px 0 2px}
+}
+/* Responsive: en pantallas grandes Juna ocupa el ancho, no una columna de móvil */
+@media (min-width:700px){
+  main{max-width:920px;padding:34px 32px 130px}
+  main.auth{max-width:560px}
+  nav{width:min(640px,calc(100% - 48px))}
+  .fab{right:36px}
+  .grid2{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+  .cal .day{min-height:92px;padding:5px 4px}
+  .cal .ev{font-size:11.5px;padding:2px 5px}
+  .cal .more{font-size:11px}
+  .modal{align-items:center;padding:24px}
+  .sheet{width:min(620px,100%);border-radius:32px}
+}
+@media (min-width:1100px){
+  .inicio-cols{display:grid;grid-template-columns:1fr 1.25fr;gap:28px;align-items:start}
+  .inicio-cols .section-head{margin-top:10px}
+  main{max-width:1280px;padding:42px 48px 140px}
+  main.auth{max-width:560px}
+  h1{font-size:54px}
+  h2{font-size:31px}
+  .card{padding:26px}
+  .stats{gap:16px}
+  .stat{padding:22px 14px}
+  .cal .day{min-height:112px}
+  .cal .ev{font-size:12.5px}
+  .avatar{width:76px;height:76px}
+  nav{width:min(720px,calc(100% - 64px))}
+  .fab{right:48px}
+  .home-cards{grid-template-columns:1fr 1.25fr;gap:28px}
+}
+</style>
+</head>
+<body>
+<main id="app"><p class="muted" style="padding-top:60px;text-align:center">Cargando Juna…</p></main>
+<div id="modal"></div>
+<div id="toast"></div>
+<script src="/api/config"></script>
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+const cfg = window.JUNA_CONFIG || {};
+const configured = cfg.supabasePublishableKey && !cfg.supabasePublishableKey.startsWith("__");
+const sb = configured ? createClient(cfg.supabaseUrl, cfg.supabasePublishableKey) : null;
+const $app = document.getElementById("app");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const todayISO = () => new Date().toLocaleDateString("en-CA");
+function toast(msg){ const t=document.getElementById("toast"); t.innerHTML=`<div class="toast">${esc(msg)}</div>`; setTimeout(()=>t.innerHTML="",3400); }
+function fmtDate(iso){ if(!iso) return ""; return new Date(iso+"T12:00:00").toLocaleDateString("es-ES",{day:"numeric",month:"short"}); }
+function fmtMoney(n){ return Number(n||0).toLocaleString("es-ES",{style:"currency",currency:"EUR"}); }
+
+let S = { user:null, household:null, members:[], tasks:[], projects:[], lists:[], items:[], events:[], wishes:[], plans:[], contributions:[],
+          view:"inicio", taskFilter:"todas", openList:null, openProject:null, calCursor:new Date(), authMode:"login",
+          google:{configured:false,connected:false},
+          bring:{configured:false,lists:[],selected:null,purchase:[],recently:[]}, openBring:false,
+          loading:{core:true,google:true,bring:true}, googleLoaded:false };
+const me = () => S.members.find(m=>m.user_id===S.user?.id);
+const partner = () => S.members.find(m=>m.user_id!==S.user?.id);
+const myName = () => me()?.display_name || "ti";
+const partnerName = () => partner()?.display_name || "tu pareja";
+const initials = n => (n||"?").trim().charAt(0).toUpperCase() || "?";
+const avatarHtml = (member, cls="") => member?.avatar_url
+  ? `<div class="avatar ${cls}"><img src="${esc(member.avatar_url)}" alt="Foto de ${esc(member.display_name||"perfil")}"></div>`
+  : `<div class="avatar ${cls}">${initials(member?.display_name)}</div>`;
+
+// ---------- Auth y hogar ----------
+function renderAuth(){
+  $app.classList.add("auth");
+  const reg = S.authMode==="register";
+  $app.innerHTML = `
+    <div class="avatars"><div class="avatar">J</div><span class="heart">♥</span></div>
+    <h1>Juna</h1>
+    <p class="muted" style="font-size:17px">La vida en casa, <span class="italic">entre los dos</span>: tareas, lista de la compra, cumpleaños, viajes y proyectos paso a paso.</p>
+    ${configured ? "" : `<div class="banner">Juna está casi lista: falta conectar la clave publicable de Supabase en la configuración para poder entrar.</div>`}
+    <div class="card">
+      <div class="chips">
+        <button class="chip ${!reg?"on":""}" onclick="setAuthMode('login')">Entrar</button>
+        <button class="chip ${reg?"on":""}" onclick="setAuthMode('register')">Crear cuenta</button>
+      </div>
+      <form id="authForm">
+        ${reg?`
+        <label>¿Cómo entras en Juna?</label>
+        <label class="choice"><input type="radio" name="intent" value="join" required><span><b>Mi pareja ya creó el hogar</b><small>Me uno al suyo con su código de invitación. Así veremos las mismas tareas y listas.</small></span></label>
+        <label class="choice"><input type="radio" name="intent" value="create" required><span><b>Soy la primera persona</b><small>Creo un hogar nuevo y después comparto mi código con mi pareja.</small></span></label>
+        <div id="codeWrap" class="hidden"><label>Código de invitación de tu pareja</label><input name="code" placeholder="Escribe el código de 8 caracteres" style="text-transform:uppercase"></div>
+        <p class="muted" id="intentHelp">Elige una opción: si tu pareja ya está en Juna, no crees un hogar nuevo o no veréis lo del otro.</p>
+        <label>Tu nombre</label><input name="name" autocomplete="name" placeholder="Tu nombre">`:""}
+        <label>Correo</label><input name="email" type="email" required autocomplete="email" placeholder="tu@correo.es">
+        <label>Contraseña</label><input name="password" type="password" required minlength="6" autocomplete="${reg?"new-password":"current-password"}" placeholder="••••••••">
+        <button class="btn" ${configured?"":"disabled"}>${reg?"Crear mi cuenta":"Entrar en Juna"}</button>
+      </form>
+      <p class="muted">La primera persona crea el hogar y comparte su código de invitación. La segunda debe unirse con ese código; sin él nadie entra en vuestro espacio.</p>
+    </div>`;
+  if(reg){
+    const codeWrap=document.getElementById("codeWrap"), help=document.getElementById("intentHelp");
+    document.querySelectorAll('input[name="intent"]').forEach(r=>r.onchange=()=>{
+      const join=r.value==="join"&&r.checked;
+      codeWrap.classList.toggle("hidden",!join);
+      codeWrap.querySelector("input").required=join;
+      help.textContent=join?"Escribe el código que te pasó tu pareja. Al confirmar tu correo, Juna te unirá automáticamente a su hogar.":"Solo elige esto si nadie ha creado aún vuestro hogar. Después, tu pareja deberá registrarse con tu código, no crear otro hogar.";
+    });
+  }
+  document.getElementById("authForm").onsubmit = async e => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const email=f.get("email"), password=f.get("password");
+    try{
+      if(reg){
+        const intent=f.get("intent"), code=String(f.get("code")||"").trim();
+        if(!intent){ toast("Elige si te unes al hogar de tu pareja o creas uno nuevo."); return; }
+        if(intent==="join"&&!code){ toast("Escribe el código de invitación de tu pareja para no crear un hogar separado."); return; }
+        const pending={name:f.get("name")||"",code:intent==="join"?code:""};
+        const {data,error} = await sb.auth.signUp({email,password});
+        if(error) throw error;
+        if(!data.session){
+          localStorage.setItem("juna_pending_household",JSON.stringify(pending));
+          toast(intent==="join"?"Revisa tu correo para confirmar la cuenta. Al entrar, te uniré al hogar de tu pareja.":"Revisa tu correo para confirmar la cuenta y luego entra.");
+          S.authMode="login"; renderAuth(); return;
+        }
+        await ensureHousehold(pending.name, pending.code);
+        localStorage.removeItem("juna_pending_household");
+      } else {
+        const {error} = await sb.auth.signInWithPassword({email,password});
+        if(error) throw error;
+      }
+      await boot();
+    }catch(err){ toast(traducirError(err)); }
+  };
+}
+window.setAuthMode = m => { S.authMode=m; renderAuth(); };
+function traducirError(err){
+  const m = String(err?.message||err);
+  if(m.includes("Invalid login credentials")) return "Correo o contraseña incorrectos.";
+  if(m.includes("already registered")) return "Ese correo ya tiene cuenta. Entra con tu contraseña.";
+  if(m.includes("invalid_code")) return "Ese código de invitación no es válido.";
+  if(m.includes("household_full")) return "Ese hogar ya tiene dos personas.";
+  if(m.includes("Password")) return "La contraseña necesita al menos 6 caracteres.";
+  return m;
+}
+async function ensureHousehold(name, code){
+  const {data:existing} = await sb.from("household_members").select("*").eq("user_id", S.user?.id || (await sb.auth.getUser()).data.user.id);
+  if(existing?.length) return;
+  if(code && String(code).trim()){
+    const {error} = await sb.rpc("join_household",{p_code:String(code).trim(), p_display_name:name||""});
+    if(error) throw error;
+  } else {
+    const {error} = await sb.rpc("create_household",{p_display_name:name||"", p_household_name:"Nuestro hogar"});
+    if(error) throw error;
+  }
+}
+function renderOnboarding(){
+  $app.classList.add("auth");
+  $app.innerHTML = `
+    <h1>Casi estáis <span class="italic">dentro</span></h1>
+    <p class="muted">Si tu pareja ya está en Juna, únete a su hogar con su código. Crear uno nuevo os dejaría en hogares separados, sin ver las tareas del otro.</p>
+    <div class="card"><h3>Mi pareja ya creó el hogar</h3>
+      <form id="joinForm"><label>Tu nombre</label><input name="name" required>
+      <label>Código de invitación</label><input name="code" required style="text-transform:uppercase">
+      <button class="btn">Unirme a su hogar</button></form></div>
+    <div class="card"><h3>Soy la primera persona</h3>
+      <p class="muted">Solo crea el hogar si tu pareja aún no lo ha creado. Después tendrás que pasarle tu código para que se una.</p>
+      <form id="createForm"><label>Tu nombre</label><input name="name" placeholder="Tu nombre" required>
+      <button class="btn soft">Crear un hogar nuevo</button></form></div>
+    <button class="btn danger" onclick="signOut()">Cerrar sesión</button>`;
+  document.getElementById("createForm").onsubmit = async e=>{e.preventDefault();try{await ensureHousehold(new FormData(e.target).get("name"),"");await boot();}catch(err){toast(traducirError(err));}};
+  document.getElementById("joinForm").onsubmit = async e=>{e.preventDefault();const f=new FormData(e.target);try{await ensureHousehold(f.get("name"),f.get("code"));await boot();}catch(err){toast(traducirError(err));}};
+}
+window.signOut = async () => { await sb.auth.signOut(); S.user=null; S.household=null; renderAuth(); };
+
+// Carga progresiva: los datos de Supabase pintan la app en cuanto llegan;
+// Google Calendar y Bring! (lo más lento: funciones serverless + servicios
+// externos) cargan en paralelo y refrescan su módulo al llegar, sin
+// bloquear el resto. Mientras tanto cada módulo muestra su loader.
+function softRender(){
+  if(!S.household) return;
+  if(document.getElementById("modal")?.innerHTML.trim()) return;
+  const tag=document.activeElement?.tagName;
+  if(tag==="INPUT" || tag==="TEXTAREA" || tag==="SELECT") return;
+  const y=window.scrollY; render(); window.scrollTo(0,y);
+}
+async function loadAll(){
+  const hid = S.household.id;
+  const q = (t,order) => sb.from(t).select("*").eq("household_id",hid).order(order||"created_at",{ascending:true});
+  S.loading.google=true; S.loading.bring=true;
+  loadGoogleEvents().finally(()=>{ S.loading.google=false; softRender(); });
+  loadBring().finally(()=>{ S.loading.bring=false; softRender(); });
+  const [members,tasks,projects,lists,items,events,wishes,plans,contribs] = await Promise.all([
+    sb.from("household_members").select("*").eq("household_id",hid).order("joined_at"),
+    q("tasks"), q("projects"), q("lists"), q("list_items"), sb.from("events").select("*").eq("household_id",hid).order("starts_at"),
+    q("wishes"), q("savings_plans"), q("savings_contributions")]);
+  S.members=members.data||[]; S.tasks=tasks.data||[]; S.projects=projects.data||[]; S.lists=lists.data||[];
+  S.items=items.data||[]; if(!S.googleLoaded) S.events=events.data||[];
+  S.wishes=wishes.data||[]; S.plans=plans.data||[]; S.contributions=contribs.data||[];
+  S.loading.core=false;
+}
+// ---------- Google Calendar (calendario compartido «Juna») ----------
+// Si Google está conectado, los eventos vienen de Google vía /api y
+// Supabase queda como copia de seguridad. Si no (o si la API falla), todo
+// sigue exactamente como antes con los eventos de Supabase.
+async function googleApi(path, options={}){
+  const {data:{session}} = await sb.auth.getSession();
+  const res = await fetch(path, {...options, headers:{
+    "Content-Type":"application/json",
+    ...(session?.access_token?{Authorization:"Bearer "+session.access_token}:{}),
+    ...(options.headers||{})}});
+  const data = await res.json().catch(()=>null);
+  if(!res.ok) throw new Error(data?.error||"google_error");
+  return data;
+}
+async function loadGoogleEvents(){
+  try{
+    const status = await googleApi("/api/google-calendar?action=status");
+    S.google = status;
+    if(!status.connected) return;
+    const cur=S.calCursor;
+    const from=new Date(Math.min(Date.now(), new Date(cur.getFullYear(),cur.getMonth()-1,1).getTime()));
+    const to=new Date(Math.max(Date.now()+400*864e5, new Date(cur.getFullYear(),cur.getMonth()+3,1).getTime()));
+    const {events} = await googleApi(`/api/google-calendar?action=events&from=${from.toISOString()}&to=${to.toISOString()}`);
+    S.events = events; S.googleLoaded=true;
+  }catch(err){
+    // Sin configurar, sin conexión o token caducado: se queda Supabase.
+    S.google = {...S.google, error:String(err.message||err)};
+  }
+}
+window.connectGoogle=async()=>{
+  try{
+    const {url} = await googleApi("/api/google-calendar?action=connect-url");
+    location.href = url;
+  }catch{ toast("No se pudo iniciar la conexión con Google."); }
+};
+// ---------- Bring! (lista de la compra) ----------
+// La lista elegida de Bring! es la fuente única de la compra: lo que se
+// cambia en Juna se ve en Bring! y al revés. Sin configurar, no aparece.
+async function loadBring(){
+  try{
+    const status = await googleApi("/api/bring?action=status");
+    S.bring = {...S.bring, ...status};
+    if(!status.configured || !status.selected) return;
+    const items = await googleApi("/api/bring?action=items");
+    S.bring = {...S.bring, purchase:items.purchase||[], recently:items.recently||[]};
+  }catch(err){
+    // Si el endpoint responde error es que las credenciales están puestas
+    // pero Bring! las rechaza (o su API falló): no decir "faltan".
+    S.bring = {...S.bring, configured:true, error:String(err.message||err)};
+  }
+}
+window.openBringList=()=>{S.openBring=true;S.openList=null;render();};
+window.closeBringList=()=>{S.openBring=false;render();};
+async function bringChange(method, body){
+  try{
+    const items = await googleApi("/api/bring?action=items",{method,body:JSON.stringify(body)});
+    S.bring = {...S.bring, purchase:items.purchase||[], recently:items.recently||[]};
+    render();
+  }catch{ toast("No se pudo guardar en Bring!."); }
+}
+window.addBringItem=async e=>{e.preventDefault();const f=new FormData(e.target);
+  await bringChange("POST",{title:f.get("title"),quantity:f.get("quantity")||""});};
+window.toggleBringItem=(id,title,quantity,done)=>bringChange("PATCH",{id,title,quantity,done});
+window.removeBringItem=(id,title,quantity)=>bringChange("DELETE",{id,title,quantity});
+window.selectBringList=async uuid=>{
+  try{
+    const status = await googleApi("/api/bring?action=select",{method:"POST",body:JSON.stringify({listUuid:uuid})});
+    S.bring = {...S.bring, ...status};
+    await loadBring(); render(); toast("Lista de Bring! guardada ♥");
+  }catch{ toast("No se pudo guardar la lista de Bring!."); }
+};
+async function refresh(){ await loadAll(); render(); }
+// Sincronización suave entre los dos móviles: recarga los datos compartidos
+// sin interrumpir si hay un popup abierto o se está escribiendo en un campo.
+let syncing=false;
+async function autoSync(){
+  if(syncing || !S.household || document.visibilityState!=="visible") return;
+  if(document.getElementById("modal")?.innerHTML.trim()) return;
+  const tag=document.activeElement?.tagName;
+  if(tag==="INPUT" || tag==="TEXTAREA" || tag==="SELECT") return;
+  syncing=true;
+  const y=window.scrollY;
+  try{ await loadAll(); render(); window.scrollTo(0,y); }
+  catch(_){ /* sin conexión: se reintenta en el siguiente ciclo */ }
+  finally{ syncing=false; }
+}
+setInterval(autoSync,60000);
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") autoSync(); });
+window.addEventListener("focus",autoSync);
+async function boot(){
+  const googleParams=new URLSearchParams(location.search);
+  const googleResult=googleParams.get("google");
+  const googleReason=googleParams.get("reason")||"";
+  if(googleResult){
+    history.replaceState(null,"",location.pathname);
+    S.view="perfil";
+    setTimeout(()=>toast(googleResult==="connected"
+      ?"Google Calendar conectado ♥ Vuestros eventos ya viven en el calendario «Juna»."
+      :googleResult==="cancelled"?"Conexión con Google cancelada."
+      :`No se pudo conectar Google Calendar${googleReason?` (${googleReason})`:""}. Inténtalo otra vez desde Perfil.`),600);
+  }
+  if(!configured){ renderAuth(); return; }
+  renderLoading();
+  const {data:{session}} = await sb.auth.getSession();
+  S.user = session?.user || null;
+  if(!S.user){ renderAuth(); return; }
+  const {data:membership} = await sb.from("household_members").select("household_id").eq("user_id",S.user.id).maybeSingle();
+  if(!membership){
+    try{
+      const pending=JSON.parse(localStorage.getItem("juna_pending_household")||"null");
+      if(pending){
+        await ensureHousehold(pending.name,pending.code);
+        localStorage.removeItem("juna_pending_household");
+        return boot();
+      }
+    }catch(err){
+      localStorage.removeItem("juna_pending_household");
+      toast(traducirError(err));
+    }
+    renderOnboarding(); return;
+  }
+  localStorage.removeItem("juna_pending_household");
+  const {data:household} = await sb.from("households").select("*").eq("id",membership.household_id).single();
+  S.household = household;
+  await loadAll(); render();
+}
+
+// ---------- Vistas ----------
+const NAV = [["inicio","⌂","Inicio"],["listas","☰","Listas"],["tareas","✓","Tareas"],["calendario","▦","Calendario"],["planes","🐷","Planes"],["antojos","💭","Antojos"],["perfil","◉","Perfil"]];
+function shell(content, fab=""){
+  $app.classList.remove("auth");
+  $app.innerHTML = content + fab + `<nav>${NAV.map(([v,ic,label])=>`<button class="${S.view===v?"on":""}" onclick="go('${v}')"><span class="ic">${ic}</span>${label}</button>`).join("")}</nav>`;
+}
+window.go = v => { S.view=v; S.openList=null; render(); window.scrollTo(0,0); };
+function assigneeLabel(t){
+  if(t.assigned_both) return "Para los dos";
+  if(t.assigned_user_id===S.user.id) return "Para mí";
+  if(t.assigned_user_id) return "Para "+partnerName();
+  return "Sin asignar";
+}
+function taskRow(t){
+  return `<div class="task">
+    <button class="check ${t.done?"done":""}" onclick="toggleTask('${t.id}',${!t.done})" aria-label="Completar">${t.done?"✓":""}</button>
+    <div class="grow" onclick="openEditTaskModal('${t.id}')" style="cursor:pointer"><div class="${t.done?"done-title":""}">${esc(t.title)}</div>
+    <div class="tag">${esc(assigneeLabel(t))}${t.due_date?" · fin "+fmtDate(t.due_date):""}${t.priority==="alta"?' · <span class="alta">♥ urgente</span>':""}</div></div>
+    <button class="iconbtn" onclick="openEditTaskModal('${t.id}')" aria-label="Editar">✎</button>
+    <button class="iconbtn" onclick="deleteRow('tasks','${t.id}')" aria-label="Borrar">✕</button></div>`;
+}
+const skelRows=n=>Array.from({length:n},()=>`<div class="skel-row"><div class="skel skel-dot"></div><div class="skel-grow"><div class="skel skel-line" style="width:72%"></div><div class="skel skel-line" style="width:42%;height:12px"></div></div></div>`).join("");
+function renderLoading(){
+  shell(`
+    <p class="date">${new Date().toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"})}</p>
+    <div class="avatars"><div class="skel avatar"></div><div class="skel avatar b"></div><span class="heart">♥</span></div>
+    <div class="skel skel-title"></div>
+    <div class="skel skel-line" style="width:55%"></div>
+    <div class="stats"><div class="stat"><div class="skel skel-line"></div></div><div class="stat"><div class="skel skel-line"></div></div><div class="stat"><div class="skel skel-line"></div></div></div>
+    <div class="inicio-cols">
+      <section><div class="section-head"><h2>Lo próximo</h2><span class="updating">cargando…</span></div>
+        <div class="card">${skelRows(4)}</div></section>
+      <section><div class="section-head"><h2>Calendario</h2><span class="updating">cargando…</span></div>
+        <div class="card"><div class="skel" style="height:300px;border-radius:20px"></div></div></section>
+    </div>
+    <div class="grid2 home-cards">
+      <div class="listcard"><h3>💭 Antojos</h3><div class="skel skel-line" style="width:60%"></div></div>
+      <div class="listcard"><h3>🐷 Planes</h3><div class="skel skel-line" style="width:60%"></div></div>
+    </div>`);
+}
+function render(){
+  ({inicio:viewInicio,tareas:viewTareas,listas:viewListas,calendario:viewCalendario,perfil:viewPerfil,antojos:viewAntojos,planes:viewPlanes}[S.view]||viewInicio)();
+}
+const byDueDate=(a,b)=>{
+  if(a.due_date&&b.due_date) return a.due_date<b.due_date?-1:a.due_date>b.due_date?1:0;
+  if(a.due_date) return -1;
+  if(b.due_date) return 1;
+  return 0;
+};
+function viewInicio(){
+  const pending = S.tasks.filter(t=>!t.done).sort(byDueDate);
+  const today = pending.filter(t=>t.due_date===todayISO());
+  const next = nextItems(pending).slice(0,8);
+  const weekEvents = S.events.filter(e=>{const o=nextOccurrence(e);const t=new Date();t.setHours(0,0,0,0);return o.end>=t&&o.start<new Date(Date.now()+7*864e5);}).length;
+  shell(`
+    <p class="date">${new Date().toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"})}</p>
+    <div class="avatars">${avatarHtml(me())}${avatarHtml(partner(),"b")}<span class="heart">♥</span></div>
+    <h1>Hola, <span class="italic">${esc(myName())}</span>${partner()?` y <span class="italic">${esc(partnerName())}</span>`:""}</h1>
+    <p class="muted">${partner()?"Vuestro rincón para organizar la vida en casa.":"Invita a tu pareja desde Perfil con vuestro código."}</p>
+    <div class="stats">
+      <div class="stat"><b>${pending.length}</b><span>pendientes</span></div>
+      <div class="stat"><b>${today.length}</b><span>para hoy</span></div>
+      <div class="stat"><b>${weekEvents}</b><span>eventos esta semana</span></div>
+    </div>
+    <div class="inicio-cols">
+      <section>
+        <div class="section-head"><h2>Lo próximo</h2><span><button class="addbtn" onclick="openTaskModal()">+ Tarea</button> <button class="addbtn" onclick="openEventModal()">+ Evento</button></span></div>
+        <div class="card">${next.length?next.map(item=>item.task?taskRow(item.task):eventRow(item.event)).join(""):`<div class="empty"><span class="big">🌿</span>Nada próximo. Añade una tarea o toca un día del calendario para crear un evento.</div>`}</div>
+      </section>
+      <section>
+        <div class="section-head"><h2>Calendario</h2>${S.loading.google?`<span class="updating">actualizando…</span>`:""}<button class="addbtn" onclick="openEventModal()">+ Evento</button></div>
+        ${calendarCard()}
+      </section>
+    </div>
+    <div class="grid2 home-cards">
+      <div class="listcard" onclick="go('antojos')"><h3>💭 Antojos</h3><p class="muted">Viajes, comida y planes que os apetecen.</p><b>${S.wishes.filter(w=>!w.done).length}</b> <span class="muted">guardados</span></div>
+      <div class="listcard" onclick="go('planes')"><h3>🐷 Planes</h3><p class="muted">Metas de ahorro entre los dos.</p><b>${S.plans.filter(p=>!p.closed).length}</b> <span class="muted">en marcha</span></div>
+    </div>`);
+}
+function kindLabel(k){return {cumpleanos:"🎂 Cumpleaños",evento:"✨ Evento",viaje:"✈️ Viaje",guarderia:"🧸 Guardería",importante:"♥ Fecha importante"}[k]||k;}
+function eventTime(e){const d=new Date(e.starts_at);const t=d.toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"});return t==="12:00"?"":" · "+t;}
+function eventEnd(e){return e.ends_at?new Date(e.ends_at):new Date(e.starts_at);}
+function shiftYears(d,n){const x=new Date(d);x.setFullYear(x.getFullYear()+n);return x;}
+function eventOccurrences(e,refYear){
+  const a=new Date(e.starts_at), b=eventEnd(e);
+  if(!e.yearly) return [{start:a,end:b}];
+  const y=refYear||new Date().getFullYear();
+  return [y-1,y,y+1,y+2].map(yy=>{const n=yy-a.getFullYear();return {start:shiftYears(a,n),end:shiftYears(b,n)};});
+}
+function nextOccurrence(e){
+  const t=new Date(); t.setHours(0,0,0,0);
+  return eventOccurrences(e).find(o=>o.end>=t)||eventOccurrences(e).at(-1);
+}
+function upcomingEvents(){
+  const t=new Date(); t.setHours(0,0,0,0);
+  return S.events.map(e=>({e,o:nextOccurrence(e)})).filter(x=>x.o.end>=t)
+    .sort((x,y)=>x.o.start-y.o.start).map(x=>x.e);
+}
+function eventRow(e){
+  return `<div class="task"><div class="grow" onclick="openEditEventModal('${e.id}')" style="cursor:pointer">
+    <div>${esc(e.title)}</div>
+    <div class="tag">${kindLabel(e.kind)} · ${eventRange(e)}${eventTime(e)}${e.location?" · "+esc(e.location):""}</div></div>
+    <button class="iconbtn" onclick="openEditEventModal('${e.id}')" aria-label="Editar">✎</button></div>`;
+}
+function nextItems(pending){
+  const t=new Date(); t.setHours(0,0,0,0);
+  const tasks=pending.map(task=>({task,when:task.due_date?new Date(task.due_date+"T12:00:00").getTime():Infinity}));
+  const events=upcomingEvents().map(event=>{
+    const start=nextOccurrence(event).start;
+    return {event,when:Math.max(start.getTime(),t.getTime())};
+  });
+  return [...tasks,...events].sort((a,b)=>a.when-b.when);
+}
+function eventRange(e,long){
+  const o=e.yearly?nextOccurrence(e):null;
+  const a=o?o.start:new Date(e.starts_at), b=o?o.end:eventEnd(e);
+  const fmt=d=>d.toLocaleDateString("es-ES",long?{weekday:"long",day:"numeric",month:"long"}:{day:"numeric",month:"long"});
+  return a.toDateString()===b.toDateString()?fmt(a):fmt(a)+" – "+fmt(b);
+}
+function viewTareas(){
+  const f=S.taskFilter;
+  let tasks=S.tasks.filter(t=>!t.project_id).sort(byDueDate);
+  if(f==="mias") tasks=tasks.filter(t=>t.assigned_user_id===S.user.id||t.assigned_both);
+  if(f==="pareja") tasks=tasks.filter(t=>t.assigned_user_id&&t.assigned_user_id!==S.user.id||t.assigned_both);
+  const today=todayISO(), weekEnd=new Date(Date.now()+7*864e5).toLocaleDateString("en-CA");
+  const groups=[["Hoy",tasks.filter(t=>t.due_date&&t.due_date<=today)],
+                ["Esta semana",tasks.filter(t=>t.due_date&&t.due_date>today&&t.due_date<=weekEnd)],
+                ["Más adelante",tasks.filter(t=>!t.due_date||t.due_date>weekEnd)]];
+  const doneCount=S.tasks.filter(t=>t.done).length, total=S.tasks.length;
+  shell(`
+    <div class="page-head"><h1>Tareas</h1><button class="addbtn" onclick="openTaskModal()">+ Nueva tarea</button></div>
+    <div class="chips">${[["todas","Todas"],["mias","Para mí"],["pareja","Para "+partnerName()]].map(([v,l])=>`<button class="chip ${f===v?"on":""}" onclick="setTaskFilter('${v}')">${esc(l)}</button>`).join("")}</div>
+    <div class="card"><div class="row"><div class="grow"><h3>Vuestro avance</h3><p class="muted">${doneCount} de ${total} hechas</p></div><b style="font-family:Georgia,serif;font-size:28px">${total?Math.round(doneCount/total*100):0}%</b></div>
+    <div class="progress"><i style="width:${total?doneCount/total*100:0}%"></i></div></div>
+    ${groups.map(([label,items])=>items.length?`<h2>${label}</h2><div class="card">${items.map(taskRow).join("")}</div>`:"").join("")}
+    ${!tasks.length?`<div class="card empty"><span class="big">✓</span>Sin tareas por aquí. Crea la primera con el botón + Nueva tarea.</div>`:""}
+    <div class="section-head"><h2>Proyectos paso a paso</h2><button class="addbtn" onclick="openProjectModal()">+ Proyecto</button></div>
+    ${S.projects.length?S.projects.map(p=>{
+      const subs=S.tasks.filter(t=>t.project_id===p.id), done=subs.filter(t=>t.done).length;
+      return `<div class="card"><div class="row" onclick="toggleProject('${p.id}')" style="cursor:pointer">
+        <div style="font-size:30px">${esc(p.icon||"🌱")}</div>
+        <div class="grow"><h3>${esc(p.title)}</h3><p class="muted">${done} de ${subs.length} pasos${p.due_date?" · "+fmtDate(p.due_date):""}</p></div>
+        <button class="iconbtn" onclick="event.stopPropagation();deleteRow('projects','${p.id}')">✕</button></div>
+        <div class="progress"><i style="width:${subs.length?done/subs.length*100:0}%"></i></div>
+        ${S.openProject===p.id?`${subs.map(taskRow).join("")}
+          <form class="composer" onsubmit="addSubtask(event,'${p.id}')"><input name="title" placeholder="Añade un paso…" required><button>+</button></form>`:""}
+      </div>`;}).join(""):`<div class="card empty"><span class="big">🌱</span>Un proyecto divide algo grande en pasos, como arreglar el jardín: medir, comprar tierra, plantar… cada paso para ti, para tu pareja o para los dos.</div>`}
+    <button class="btn soft" onclick="openProjectModal()">+ Nuevo proyecto</button>`);
+}
+window.setTaskFilter=f=>{S.taskFilter=f;render();};
+window.toggleProject=id=>{S.openProject=S.openProject===id?null:id;render();};
+
+function viewListas(){
+  if(S.openBring) return viewBringDetail();
+  if(S.openList) return viewListDetail();
+  shell(`<div class="page-head"><h1>Listas</h1><button class="addbtn" onclick="openListModal()">+ Nueva lista</button></div>
+    ${S.loading.bring&&!S.bring.configured?`<div class="listcard" style="margin-bottom:12px"><div style="font-size:30px">🛒</div><h3>Lista de la compra</h3><span class="updating">cargando Bring!…</span>${skelRows(3)}</div>`:""}
+    ${S.bring.configured&&S.bring.selected?`<div class="listcard" style="margin-bottom:12px" onclick="openBringList()"><div style="font-size:30px">🛒</div><h3>${esc(S.bring.selected.name)} · Bring!</h3>
+      <span class="muted">${S.bring.purchase.length} por comprar</span>
+      <ul>${S.bring.purchase.slice(0,4).map(i=>`<li>○ ${esc(i.title)}${i.quantity?` · ${esc(i.quantity)}`:""}</li>`).join("")}</ul></div>`:""}
+    ${S.lists.length?`<div class="grid2 lists-grid">${S.lists.map(l=>{
+      const items=S.items.filter(i=>i.list_id===l.id), pending=items.filter(i=>!i.done);
+      return `<div class="listcard" onclick="openList('${l.id}')"><div style="font-size:30px">${esc(l.icon||"☰")}</div><h3>${esc(l.title)}</h3>
+      <span class="muted">${pending.length} por hacer</span>
+      <ul>${pending.slice(0,4).map(i=>`<li>○ ${esc(i.title)}</li>`).join("")}</ul></div>`;}).join("")}</div>`
+    :`<div class="card empty"><span class="big">🛒</span>Vuestra primera lista puede ser la de la compra.</div>`}`,
+    `<button class="fab" onclick="openListModal()">+ Nueva lista</button>`);
+}
+window.openList=id=>{S.openList=id;render();};
+function viewBringDetail(){
+  const row=(i,done)=>`<div class="task">
+      <button class="check ${done?"done":""}" onclick="toggleBringItem('${i.id}','${esc(i.title).replace(/'/g,"\\'")}','${esc(i.quantity).replace(/'/g,"\\'")}',${!done})">${done?"✓":""}</button>
+      <div class="grow"><div class="${done?"done-title":""}">${esc(i.title)}${i.quantity?` <span class="tag">· ${esc(i.quantity)}</span>`:""}</div></div>
+      <button class="iconbtn" onclick="removeBringItem('${i.id}','${esc(i.title).replace(/'/g,"\\'")}','${esc(i.quantity).replace(/'/g,"\\'")}')">✕</button></div>`;
+  shell(`<button class="chip" onclick="closeBringList()">← Listas</button>
+    <h1>🛒 ${esc(S.bring.selected?.name||"Compra")}</h1>
+    <p class="muted">Lista de Bring!: lo que cambiéis aquí se ve en Bring! y al revés.</p>
+    <div class="card">${S.bring.purchase.length?S.bring.purchase.map(i=>row(i,false)).join("")
+      :`<div class="empty"><span class="big">🌿</span>Nada por comprar. Añade lo primero abajo.</div>`}</div>
+    ${S.bring.recently.length?`<h2>Comprado hace poco</h2><div class="card">${S.bring.recently.slice(0,12).map(i=>row(i,true)).join("")}</div>`:""}
+    <form class="composer" onsubmit="addBringItem(event)"><input name="title" placeholder="Añadir a la compra…" required autocomplete="off"><input name="quantity" placeholder="Cantidad" autocomplete="off" style="flex:0 0 110px"><button>+</button></form>`);
+}
+function viewListDetail(){
+  const l=S.lists.find(x=>x.id===S.openList); if(!l){S.openList=null;return viewListas();}
+  const items=S.items.filter(i=>i.list_id===l.id);
+  shell(`<button class="chip" onclick="openList(null)">← Listas</button>
+    <h1>${esc(l.icon||"")} ${esc(l.title)}</h1>
+    <div class="card">${items.length?items.map(i=>`<div class="task">
+      <button class="check ${i.done?"done":""}" onclick="toggleItem('${i.id}',${!i.done})">${i.done?"✓":""}</button>
+      <div class="grow"><div class="${i.done?"done-title":""}">${esc(i.title)}${i.quantity?` <span class="tag">· ${esc(i.quantity)}</span>`:""}</div>
+      ${i.url?`<a class="tag" href="${esc(i.url)}" target="_blank" rel="noopener">ver enlace</a>`:""}</div>
+      <button class="iconbtn" onclick="deleteRow('list_items','${i.id}')">✕</button></div>`).join("")
+      :`<div class="empty"><span class="big">✏️</span>Añade lo primero que necesitéis, por ejemplo «leche» o «pañales».</div>`}</div>
+    <form class="composer" onsubmit="addItem(event,'${l.id}')"><input name="title" placeholder="Añadir a la lista…" required autocomplete="off"><button>+</button></form>
+    <button class="btn danger" onclick="deleteRow('lists','${l.id}')">Borrar esta lista</button>`);
+}
+function calendarCard(){
+  const cur=S.calCursor, y=cur.getFullYear(), m=cur.getMonth();
+  const first=new Date(y,m,1), startDay=(first.getDay()+6)%7, days=new Date(y,m+1,0).getDate();
+  const byDay={};
+  S.events.forEach(e=>{
+    eventOccurrences(e,y).forEach(o=>{
+      const a=o.start, b=o.end;
+      for(let d=new Date(a.getFullYear(),a.getMonth(),a.getDate()); d<=new Date(b.getFullYear(),b.getMonth(),b.getDate()); d.setDate(d.getDate()+1)){
+        if(d.getFullYear()===y&&d.getMonth()===m&&!(byDay[d.getDate()]||[]).includes(e))(byDay[d.getDate()]??=[]).push(e);
+      }
+    });
+  });
+  let cells=["L","M","X","J","V","S","D"].map(d=>`<div class="dow">${d}</div>`).join("");
+  for(let i=0;i<startDay;i++) cells+="<div></div>";
+  for(let d=1;d<=days;d++){
+    const isToday=new Date().toDateString()===new Date(y,m,d).toDateString();
+    const dayEvents=(byDay[d]||[]).slice().sort((a,b)=>new Date(a.starts_at)-new Date(b.starts_at));
+    const evColor=k=>k==="cumpleanos"?"#e11d63":k==="viaje"?"#7c3aed":k==="guarderia"?"#d97706":"#c2410c";
+    const previews=dayEvents.slice(0,2).map(e=>`<span class="ev" style="background:${evColor(e.kind)}22;color:${evColor(e.kind)}">${eventTime(e)?`<b>${eventTime(e).replace(" · ","")}</b> `:""}${esc(e.title)}</span>`).join("")
+      +(dayEvents.length>2?`<span class="more">+${dayEvents.length-2} más</span>`:"");
+    const iso=`${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+    cells+=`<div class="day ${isToday?"today":""}" onclick="openDayModal('${iso}')" title="Ver eventos del ${d}"><span class="daynum">${d}</span>${previews}</div>`;
+  }
+  return `<div class="card"><div class="row"><button class="iconbtn" onclick="moveMonth(-1)">‹</button>
+      <h3 class="grow" style="text-align:center;text-transform:capitalize">${cur.toLocaleDateString("es-ES",{month:"long",year:"numeric"})}</h3>
+      <button class="iconbtn" onclick="moveMonth(1)">›</button></div>
+      <div class="cal">${cells}</div><p class="muted" style="text-align:center;margin:8px 0 0">Toca un día para ver sus eventos o añadir uno nuevo.</p></div>`;
+}
+function viewCalendario(){
+  const upcoming=upcomingEvents();
+  shell(`<div class="page-head"><h1>Calendario</h1><button class="addbtn" onclick="openEventModal()">+ Nuevo evento</button></div>
+    ${calendarCard()}
+    <h2>Fechas importantes</h2>
+    <div class="card">${upcoming.length?upcoming.map(e=>`<div class="task"><div class="grow" onclick="openEditEventModal('${e.id}')" style="cursor:pointer">
+      <div>${esc(e.title)}</div><div class="tag">${kindLabel(e.kind)} · ${eventRange(e,true)}${eventTime(e)}${(e.yearly||e.recurring)?" · cada año":""}${e.location?" · "+esc(e.location):""}</div></div>
+      <button class="iconbtn" onclick="openEditEventModal('${e.id}')" aria-label="Editar">✎</button>
+      <button class="iconbtn" onclick="deleteRow('events','${e.id}')" aria-label="Borrar">✕</button></div>`).join("")
+      :`<div class="empty"><span class="big">🎂</span>Guarda cumpleaños, viajes, guardería y fechas que no queréis olvidar.</div>`}</div>`,
+    `<button class="fab" onclick="openEventModal()">+ Nuevo evento</button>`);
+}
+window.moveMonth=async n=>{S.calCursor=new Date(S.calCursor.getFullYear(),S.calCursor.getMonth()+n,1);if(S.google.connected){await loadGoogleEvents();}render();};
+function viewAntojos(){
+  shell(`<button class="chip" onclick="go('inicio')">← Inicio</button><div class="page-head"><h1>Antojos</h1><button class="addbtn" onclick="openWishModal()">+ Nuevo antojo</button></div>
+    <p class="muted">Lo que os apetece hacer, comer, comprar o visitar.</p>
+    ${S.wishes.length?S.wishes.map(w=>`<div class="card"><div class="row">
+      <div class="grow"><span class="tag">${esc(w.category)}</span><h3 class="${w.done?"done-title":""}">${esc(w.title)}</h3>
+      <span class="muted">${w.price?fmtMoney(w.price):""}${w.url?` · <a href="${esc(w.url)}" target="_blank" rel="noopener">enlace</a>`:""}</span></div>
+      <button class="iconbtn" style="color:${w.favorite?"#e11d63":"#cbb"};font-size:24px" onclick="toggleWishFav('${w.id}',${!w.favorite})">♥</button>
+      <button class="check ${w.done?"done":""}" onclick="toggleWishDone('${w.id}',${!w.done})">${w.done?"✓":""}</button>
+      <button class="iconbtn" onclick="deleteRow('wishes','${w.id}')">✕</button></div></div>`).join("")
+    :`<div class="card empty"><span class="big">💭</span>Un viaje, un restaurante, una peli… guardadlo aquí.</div>`}`,
+    `<button class="fab" onclick="openWishModal()">+ Nuevo antojo</button>`);
+}
+function viewPlanes(){
+  shell(`<button class="chip" onclick="go('inicio')">← Inicio</button><div class="page-head"><h1>Planes</h1><button class="addbtn" onclick="openPlanModal()">+ Nuevo plan</button></div>
+    <p class="muted">Metas de ahorro para vuestros planes juntos.</p>
+    ${S.plans.length?S.plans.map(p=>{
+      const saved=S.contributions.filter(c=>c.plan_id===p.id).reduce((a,c)=>a+Number(c.amount),0);
+      const pct=p.target_amount?Math.min(100,Math.round(saved/p.target_amount*100)):0;
+      return `<div class="card"><div class="row"><div class="grow"><h3>${esc(p.title)}</h3>
+        <span class="muted">${p.target_date?"Para el "+fmtDate(p.target_date)+" · ":""}faltan ${fmtMoney(Math.max(0,p.target_amount-saved))}</span></div>
+        <button class="iconbtn" onclick="deleteRow('savings_plans','${p.id}')">✕</button></div>
+        <div class="progress"><i style="width:${pct}%"></i></div>
+        <p class="muted"><b style="color:var(--ink)">${fmtMoney(saved)}</b> de ${fmtMoney(p.target_amount)} · ${pct}%</p>
+        <form class="composer" onsubmit="addContribution(event,'${p.id}')"><input name="amount" type="number" step="0.01" min="0" placeholder="Aporte en €" required><button>+</button></form></div>`;}).join("")
+    :`<div class="card empty"><span class="big">🐷</span>Un viaje, una reforma, un capricho… ponedle meta y fecha.</div>`}`,
+    `<button class="fab" onclick="openPlanModal()">+ Nuevo plan</button>`);
+}
+function viewPerfil(){
+  shell(`<h1>Perfil</h1>
+    <div class="avatars">${avatarHtml(me())}${avatarHtml(partner(),"b")}<span class="heart">♥</span></div>
+    <div class="card"><h3>${esc(S.household.name)}</h3>
+      <p class="muted">${S.members.map(m=>esc(m.display_name||"Sin nombre")).join(" y ")}${partner()?"":" · esperando a tu pareja"}</p>
+      <label>Código de invitación para tu pareja</label>
+      <div class="code">${esc(S.household.invite_code)}</div>
+      <button class="btn soft" onclick="copyCode()">Copiar código</button>
+      <p class="muted">${partner()?"Ya estáis los dos en este hogar.":"Tu pareja debe crear su cuenta eligiendo «Mi pareja ya creó el hogar» y escribir este código. Si crea un hogar nuevo, no veréis lo del otro."} Solo caben dos personas en el hogar.</p></div>
+    <div class="card"><h3>Tu foto de perfil</h3>
+      <p class="muted">Se verá en Inicio junto a la de tu pareja. Cada uno pone la suya desde su móvil.</p>
+      <label class="btn soft" style="display:block;text-align:center;cursor:pointer">📷 Elegir foto<input type="file" accept="image/*" class="hidden" onchange="uploadAvatar(event)"></label>
+      ${me()?.avatar_url?`<button class="btn soft" onclick="removeAvatar()">Quitar mi foto</button>`:""}
+    </div>
+    <div class="card"><h3>Vuestros datos</h3><form id="profileForm">
+      <label>Tu nombre</label><input name="display_name" value="${esc(myName()==="ti"?"":myName())}" placeholder="Tu nombre">
+      <label>Nombre del hogar</label><input name="household_name" value="${esc(S.household.name)}">
+      <label>Juntos desde</label><input name="together_since" type="date" value="${S.household.together_since||""}">
+      <button class="btn">Guardar</button></form></div>
+    <div class="card"><h3>Google Calendar</h3>${googleSectionHtml()}</div>
+    <div class="card"><h3>Lista de la compra · Bring!</h3>${bringSectionHtml()}</div>
+    <button class="btn danger" onclick="signOut()">Cerrar sesión</button>
+    <p class="muted" style="text-align:center">Juna · vuestros datos viven en vuestro Supabase, protegidos para que solo entréis vosotros dos.</p>`);
+  document.getElementById("profileForm").onsubmit=async e=>{
+    e.preventDefault(); const f=new FormData(e.target);
+    await sb.from("household_members").update({display_name:f.get("display_name")}).eq("user_id",S.user.id);
+    const {data}=await sb.from("households").update({name:f.get("household_name"),together_since:f.get("together_since")||null}).eq("id",S.household.id).select().single();
+    if(data)S.household=data; toast("Guardado ♥"); await refresh();
+  };
+}
+function bringSectionHtml(){
+  const b=S.bring;
+  if(S.loading.bring&&!b.configured) return `<p class="updating">cargando…</p><div class="skel skel-line"></div>`;
+  if(b.error&&!b.lists.length) return `<p class="muted">Bring! rechazó el inicio de sesión (${esc(b.error)}). Revisa en Vercel que BRING_EMAIL y BRING_PASSWORD sean los de tu cuenta de Bring!, sin espacios al pegar, y redespliega. Si entras en Bring! con Google o Apple, primero pon una contraseña en los ajustes de la app de Bring!.</p>`;
+  if(!b.configured) return `<p class="muted">Aún no está activado: faltan las credenciales de Bring! en Vercel. Mientras tanto, la compra sigue en las listas de Juna.</p>`;
+  return `<p class="muted">Vuestra lista de la compra en Juna es esta lista de Bring!, compartida entre los dos: lo que cambiéis en un sitio se ve en el otro.</p>
+    <label>Lista de Bring! que usa Juna</label>
+    <select onchange="selectBringList(this.value)">${b.lists.map(l=>`<option value="${esc(l.uuid)}"${b.selected?.uuid===l.uuid?" selected":""}>${esc(l.name)}</option>`).join("")}</select>
+    ${b.error?`<p class="muted">La última conexión con Bring! falló; revisa las credenciales en Vercel.</p>`:""}`;
+}
+function googleSectionHtml(){
+  const g=S.google;
+  if(S.loading.google&&!g.connected&&!g.configured) return `<p class="updating">cargando…</p><div class="skel skel-line"></div>`;
+  if(g.connected) return `
+    <p class="muted">Conectado${g.connectedEmail?` con ${esc(g.connectedEmail)}`:""}: vuestros eventos viven en el calendario compartido <b>«Juna»</b> de Google. Lo que creéis o cambiéis en Juna se ve en Google Calendar, y al revés.</p>
+    <p class="muted"><b>Para compartirlo con ${esc(partnerName())}:</b> en Google Calendar (web) → Ajustes → el calendario «Juna» → Compartir con personas concretas → añade su correo con permiso «Hacer cambios en eventos». Así lo verá también en su Google Calendar con avisos.</p>
+    <button class="btn soft" onclick="connectGoogle()">Volver a conectar</button>`;
+  if(g.configured) return `
+    <p class="muted">Conecta Google Calendar y Juna creará un calendario compartido nuevo llamado <b>«Juna»</b>: vuestros eventos pasarán a vivir ahí (con avisos de Google en el móvil) y dejaréis de duplicarlos entre Juna y Google. Los eventos actuales se migran solos y quedan guardados en Supabase como copia.</p>
+    ${g.error?`<p class="muted">La última conexión dejó de funcionar; vuelve a conectar para reactivarla.</p>`:""}
+    <button class="btn" onclick="connectGoogle()">Conectar Google Calendar</button>`;
+  return `<p class="muted">Aún no está activado: faltan las credenciales de Google en Vercel. Mientras tanto, vuestros eventos siguen guardándose en Juna como hasta ahora.</p>`;
+}
+window.uploadAvatar=async e=>{
+  const file=e.target.files?.[0]; if(!file)return;
+  try{
+    const bmp=await createImageBitmap(file);
+    const side=Math.min(bmp.width,bmp.height), size=256;
+    const canvas=document.createElement("canvas"); canvas.width=size; canvas.height=size;
+    canvas.getContext("2d").drawImage(bmp,(bmp.width-side)/2,(bmp.height-side)/2,side,side,0,0,size,size);
+    const dataUrl=canvas.toDataURL("image/jpeg",0.85);
+    const {error}=await sb.from("household_members").update({avatar_url:dataUrl}).eq("user_id",S.user.id);
+    if(error)return toast(traducirError(error));
+    toast("Foto guardada ♥"); await refresh();
+  }catch(err){ toast("No se pudo leer esa imagen. Prueba con otra foto."); }
+};
+window.removeAvatar=async()=>{
+  const {error}=await sb.from("household_members").update({avatar_url:""}).eq("user_id",S.user.id);
+  if(error)return toast(traducirError(error));
+  toast("Foto quitada"); await refresh();
+};
+window.copyCode=async()=>{try{await navigator.clipboard.writeText(S.household.invite_code);toast("Código copiado");}catch{toast(S.household.invite_code);}};
+
+// ---------- Modales y acciones ----------
+function openModal(html){
+  document.getElementById("modal").innerHTML=`<div class="modal" onclick="if(event.target===this)closeModal()"><div class="sheet">${html}</div></div>`;
+}
+window.closeModal=()=>document.getElementById("modal").innerHTML="";
+function assigneeOptions(){
+  return `<option value="me">Para mí</option><option value="partner">Para ${esc(partnerName())}</option><option value="both">Para los dos</option>`;
+}
+function assigneeFields(v){
+  if(v==="both") return {assigned_both:true,assigned_user_id:null};
+  if(v==="partner"&&partner()) return {assigned_both:false,assigned_user_id:partner().user_id};
+  return {assigned_both:false,assigned_user_id:S.user.id};
+}
+window.openTaskModal=()=>{
+  openModal(`<h2 style="margin-top:0">Nueva tarea</h2><form id="f">
+    <label>¿Qué hay que hacer?</label><input name="title" required placeholder="Sacar la basura, llamar a la guardería…">
+    <label>¿Para quién?</label><select name="assignee">${assigneeOptions()}</select>
+    <label>Fecha de fin</label><input name="due_date" type="date" value="${todayISO()}">
+    <label>Prioridad</label><select name="priority"><option value="normal">Normal</option><option value="alta">♥ Urgente</option><option value="baja">Sin prisa</option></select>
+    <label>Proyecto (opcional)</label><select name="project_id"><option value="">Sin proyecto</option>${S.projects.map(p=>`<option value="${p.id}">${esc(p.icon)} ${esc(p.title)}</option>`).join("")}</select>
+    <button class="btn">Añadir tarea</button><button type="button" class="btn soft" onclick="closeModal()">Cancelar</button></form>`);
+  document.getElementById("f").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);
+    const {error}=await sb.from("tasks").insert({household_id:S.household.id,created_by:S.user.id,title:f.get("title"),
+      due_date:f.get("due_date")||null,priority:f.get("priority"),project_id:f.get("project_id")||null,...assigneeFields(f.get("assignee"))});
+    if(error)return toast(traducirError(error)); closeModal(); await refresh();};
+};
+window.openEditTaskModal=id=>{
+  const t=S.tasks.find(x=>x.id===id); if(!t)return;
+  const assignee=t.assigned_both?"both":(t.assigned_user_id===S.user.id?"me":"partner");
+  const sel=(v,cur)=>v===cur?" selected":"";
+  openModal(`<h2 style="margin-top:0">Editar tarea</h2><form id="f">
+    <label>¿Qué hay que hacer?</label><input name="title" required value="${esc(t.title)}">
+    <label>¿Para quién?</label><select name="assignee">
+      <option value="me"${sel("me",assignee)}>Para mí</option>
+      <option value="partner"${sel("partner",assignee)}>Para ${esc(partnerName())}</option>
+      <option value="both"${sel("both",assignee)}>Para los dos</option></select>
+    <label>Fecha de fin</label><input name="due_date" type="date" value="${esc(t.due_date||"")}">
+    <label>Prioridad</label><select name="priority">
+      <option value="normal"${sel("normal",t.priority)}>Normal</option>
+      <option value="alta"${sel("alta",t.priority)}>♥ Urgente</option>
+      <option value="baja"${sel("baja",t.priority)}>Sin prisa</option></select>
+    <label>Proyecto (opcional)</label><select name="project_id"><option value="">Sin proyecto</option>${S.projects.map(p=>`<option value="${p.id}"${sel(p.id,t.project_id)}>${esc(p.icon)} ${esc(p.title)}</option>`).join("")}</select>
+    <button class="btn">Guardar cambios</button><button type="button" class="btn soft" onclick="closeModal()">Cancelar</button></form>`);
+  document.getElementById("f").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);
+    const {error}=await sb.from("tasks").update({title:f.get("title"),
+      due_date:f.get("due_date")||null,priority:f.get("priority"),project_id:f.get("project_id")||null,...assigneeFields(f.get("assignee"))}).eq("id",id);
+    if(error)return toast(traducirError(error)); closeModal(); await refresh(); toast("Tarea guardada ✓");};
+};
+window.openProjectModal=()=>{
+  openModal(`<h2 style="margin-top:0">Nuevo proyecto</h2><form id="f">
+    <label>Proyecto</label><input name="title" required placeholder="Arreglar el jardín">
+    <label>Icono</label><input name="icon" value="🌱" maxlength="4">
+    <label>Fecha objetivo</label><input name="due_date" type="date">
+    <label>Primeros pasos (uno por línea, opcional)</label><textarea name="steps" rows="4" placeholder="Medir el jardín&#10;Comprar tierra&#10;Plantar"></textarea>
+    <button class="btn">Crear proyecto</button><button type="button" class="btn soft" onclick="closeModal()">Cancelar</button></form>`);
+  document.getElementById("f").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);
+    const {data,error}=await sb.from("projects").insert({household_id:S.household.id,created_by:S.user.id,title:f.get("title"),icon:f.get("icon")||"🌱",due_date:f.get("due_date")||null}).select().single();
+    if(error)return toast(traducirError(error));
+    const steps=String(f.get("steps")||"").split("\n").map(s=>s.trim()).filter(Boolean);
+    if(steps.length) await sb.from("tasks").insert(steps.map((title,i)=>({household_id:S.household.id,created_by:S.user.id,project_id:data.id,title,sort_order:i,assigned_both:true})));
+    S.openProject=data.id; closeModal(); S.view="tareas"; await refresh();};
+};
+window.openListModal=()=>{
+  openModal(`<h2 style="margin-top:0">Nueva lista</h2><form id="f">
+    <label>Nombre</label><input name="title" required placeholder="Lista de la compra">
+    <label>Tipo</label><select name="kind"><option value="compra">🛒 Compra</option><option value="general">☰ General</option><option value="peliculas">🎬 Películas para ver juntos</option><option value="viaje">✈️ Viaje</option><option value="guarderia">🧸 Guardería</option></select>
+    <button class="btn">Crear lista</button><button type="button" class="btn soft" onclick="closeModal()">Cancelar</button></form>`);
+  document.getElementById("f").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);
+    const icons={compra:"🛒",general:"☰",peliculas:"🎬",viaje:"✈️",guarderia:"🧸"};
+    const {data,error}=await sb.from("lists").insert({household_id:S.household.id,created_by:S.user.id,title:f.get("title"),kind:f.get("kind"),icon:icons[f.get("kind")]}).select().single();
+    if(error)return toast(traducirError(error)); closeModal(); S.openList=data.id; S.view="listas"; await refresh();};
+};
+window.openDayModal=iso=>{
+  const day=new Date(iso+"T00:00:00");
+  const evs=S.events.filter(e=>eventOccurrences(e,day.getFullYear()).some(o=>{
+    const start=new Date(o.start.getFullYear(),o.start.getMonth(),o.start.getDate());
+    const end=new Date(o.end.getFullYear(),o.end.getMonth(),o.end.getDate());
+    return day>=start&&day<=end;
+  })).sort((a,b)=>new Date(a.starts_at)-new Date(b.starts_at));
+  if(!evs.length) return openEventModal(iso);
+  const title=day.toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"});
+  openModal(`<h2 style="margin-top:0;text-transform:capitalize">${title}</h2>
+    ${evs.map(e=>`<div class="task"><div class="grow" onclick="openEditEventModal('${e.id}')" style="cursor:pointer">
+      <div>${esc(e.title)}</div>
+      <div class="tag">${kindLabel(e.kind)} · ${eventRange(e)}${eventTime(e)}${e.location?" · "+esc(e.location):""}</div></div>
+      <button class="iconbtn" onclick="openEditEventModal('${e.id}')" aria-label="Editar">✎</button></div>`).join("")}
+    <button class="btn" onclick="openEventModal('${iso}')">+ Añadir evento este día</button>
+    <button type="button" class="btn soft" onclick="closeModal()">Cerrar</button>`);
+};
+window.openEventModal=(date)=>{
+  openModal(`<h2 style="margin-top:0">Nuevo evento</h2><form id="f">
+    <label>¿Qué es?</label><input name="title" required placeholder="Cumpleaños de mamá, viaje a la playa…">
+    <label>Tipo</label><select name="kind"><option value="evento">✨ Evento</option><option value="cumpleanos">🎂 Cumpleaños</option><option value="viaje">✈️ Viaje</option><option value="guarderia">🧸 Guardería</option><option value="importante">♥ Fecha importante</option></select>
+    <label>Fecha de inicio</label><input name="date" type="date" required value="${date||todayISO()}">
+    <label>Fecha de fin (opcional, para viajes de varios días)</label><input name="end_date" type="date" value="${date||""}">
+    <label>Hora (opcional)</label><input name="time" type="time">
+    <label>Lugar (opcional)</label><input name="location">
+    <label><input type="checkbox" name="yearly" style="width:auto"> Se repite cada año</label>
+    <button class="btn">Guardar fecha</button><button type="button" class="btn soft" onclick="closeModal()">Cancelar</button></form>`);
+  document.getElementById("f").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);
+    if(S.google.connected){
+      try{ await googleApi("/api/google-calendar?action=events",{method:"POST",body:JSON.stringify({
+        title:f.get("title"),kind:f.get("kind"),date:f.get("date"),end_date:f.get("end_date")||"",
+        time:f.get("time")||"",location:f.get("location")||"",yearly:!!f.get("yearly")})});
+      }catch(err){ return toast("No se pudo guardar en Google Calendar."); }
+      closeModal(); await refresh(); return;
+    }
+    const {error}=await sb.from("events").insert({household_id:S.household.id,created_by:S.user.id,title:f.get("title"),kind:f.get("kind"),
+      starts_at:new Date(f.get("date")+"T"+(f.get("time")||"12:00")+":00").toISOString(),
+      ends_at:f.get("end_date")&&f.get("end_date")>f.get("date")?new Date(f.get("end_date")+"T12:00:00").toISOString():null,
+      location:f.get("location")||"",yearly:!!f.get("yearly")});
+    if(error)return toast(traducirError(error)); closeModal(); await refresh();};
+};
+window.openEditEventModal=id=>{
+  const e=S.events.find(x=>x.id===id); if(!e)return;
+  const sel=(v,cur)=>v===cur?" selected":"";
+  const date=new Date(e.starts_at).toLocaleDateString("en-CA");
+  const time=eventTime(e)?new Date(e.starts_at).toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"}):"";
+  const endDate=e.ends_at?new Date(e.ends_at).toLocaleDateString("en-CA"):"";
+  openModal(`<h2 style="margin-top:0">Editar evento</h2><form id="f">
+    <label>¿Qué es?</label><input name="title" required value="${esc(e.title)}">
+    <label>Tipo</label><select name="kind">
+      <option value="evento"${sel("evento",e.kind)}>✨ Evento</option>
+      <option value="cumpleanos"${sel("cumpleanos",e.kind)}>🎂 Cumpleaños</option>
+      <option value="viaje"${sel("viaje",e.kind)}>✈️ Viaje</option>
+      <option value="guarderia"${sel("guarderia",e.kind)}>🧸 Guardería</option>
+      <option value="importante"${sel("importante",e.kind)}>♥ Fecha importante</option></select>
+    <label>Fecha de inicio</label><input name="date" type="date" required value="${date}">
+    <label>Fecha de fin (opcional, para viajes de varios días)</label><input name="end_date" type="date" value="${endDate}">
+    <label>Hora (opcional)</label><input name="time" type="time" value="${time}">
+    <label>Lugar (opcional)</label><input name="location" value="${esc(e.location||"")}">
+    <label><input type="checkbox" name="yearly" style="width:auto"${(e.yearly||e.recurring)?" checked":""}${S.google.connected&&e.recurring?" disabled":""}> Se repite cada año${S.google.connected&&e.recurring?" (editar cambia solo esta vez)":""}</label>
+    <button class="btn">Guardar cambios</button><button type="button" class="btn soft" onclick="closeModal()">Cancelar</button></form>`);
+  document.getElementById("f").onsubmit=async ev=>{ev.preventDefault();const f=new FormData(ev.target);
+    if(S.google.connected){
+      try{ await googleApi("/api/google-calendar?action=events&id="+encodeURIComponent(id),{method:"PATCH",body:JSON.stringify({
+        title:f.get("title"),kind:f.get("kind"),date:f.get("date"),end_date:f.get("end_date")||"",
+        time:f.get("time")||"",location:f.get("location")||"",
+        yearly:ev.target.querySelector('[name="yearly"]').checked})});
+      }catch(err){ return toast("No se pudo guardar en Google Calendar."); }
+      closeModal(); await refresh(); toast("Evento guardado ✓"); return;
+    }
+    const {error}=await sb.from("events").update({title:f.get("title"),kind:f.get("kind"),
+      starts_at:new Date(f.get("date")+"T"+(f.get("time")||"12:00")+":00").toISOString(),
+      ends_at:f.get("end_date")&&f.get("end_date")>f.get("date")?new Date(f.get("end_date")+"T12:00:00").toISOString():null,
+      location:f.get("location")||"",yearly:!!f.get("yearly")}).eq("id",id);
+    if(error)return toast(traducirError(error)); closeModal(); await refresh(); toast("Evento guardado ✓");};
+};
+window.openWishModal=()=>{
+  openModal(`<h2 style="margin-top:0">Nuevo antojo</h2><form id="f">
+    <label>¿Qué os apetece?</label><input name="title" required placeholder="Escapada a la montaña">
+    <label>Categoría</label><select name="category"><option>Viajes</option><option>Comida</option><option>Planes</option><option>Compras</option><option>Casa</option></select>
+    <label>Precio aproximado (€)</label><input name="price" type="number" step="0.01" min="0">
+    <label>Enlace (opcional)</label><input name="url" type="url" placeholder="https://…">
+    <button class="btn">Guardar antojo</button><button type="button" class="btn soft" onclick="closeModal()">Cancelar</button></form>`);
+  document.getElementById("f").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);
+    const {error}=await sb.from("wishes").insert({household_id:S.household.id,created_by:S.user.id,title:f.get("title"),category:f.get("category"),
+      price:f.get("price")||null,url:f.get("url")||""});
+    if(error)return toast(traducirError(error)); closeModal(); await refresh();};
+};
+window.openPlanModal=()=>{
+  openModal(`<h2 style="margin-top:0">Nuevo plan de ahorro</h2><form id="f">
+    <label>¿Para qué ahorráis?</label><input name="title" required placeholder="Viaje de verano">
+    <label>Meta (€)</label><input name="target_amount" type="number" step="0.01" min="0" required>
+    <label>Fecha objetivo</label><input name="target_date" type="date">
+    <button class="btn">Crear plan</button><button type="button" class="btn soft" onclick="closeModal()">Cancelar</button></form>`);
+  document.getElementById("f").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);
+    const {error}=await sb.from("savings_plans").insert({household_id:S.household.id,created_by:S.user.id,title:f.get("title"),
+      target_amount:f.get("target_amount"),target_date:f.get("target_date")||null});
+    if(error)return toast(traducirError(error)); closeModal(); await refresh();};
+};
+window.toggleTask=async(id,done)=>{await sb.from("tasks").update({done,done_at:done?new Date().toISOString():null,done_by:done?S.user.id:null}).eq("id",id);await refresh();};
+window.toggleItem=async(id,done)=>{await sb.from("list_items").update({done}).eq("id",id);await refresh();};
+window.toggleWishFav=async(id,favorite)=>{await sb.from("wishes").update({favorite}).eq("id",id);await refresh();};
+window.toggleWishDone=async(id,done)=>{await sb.from("wishes").update({done}).eq("id",id);await refresh();};
+window.deleteRow=async(table,id)=>{if(!confirm("¿Borrarlo?"))return;
+  if(table==="events"&&S.google.connected){
+    try{ await googleApi("/api/google-calendar?action=events&id="+encodeURIComponent(id),{method:"DELETE"}); }
+    catch{ return toast("No se pudo borrar en Google Calendar."); }
+    await refresh(); return;
+  }
+  const {error}=await sb.from(table).delete().eq("id",id);
+  if(error)return toast(traducirError(error)); if(table==="lists")S.openList=null; await refresh();};
+window.addItem=async(e,listId)=>{e.preventDefault();const f=new FormData(e.target);
+  const {error}=await sb.from("list_items").insert({household_id:S.household.id,created_by:S.user.id,list_id:listId,title:f.get("title")});
+  if(error)return toast(traducirError(error)); await refresh();};
+window.addSubtask=async(e,projectId)=>{e.preventDefault();const f=new FormData(e.target);
+  const {error}=await sb.from("tasks").insert({household_id:S.household.id,created_by:S.user.id,project_id:projectId,title:f.get("title"),assigned_both:true});
+  if(error)return toast(traducirError(error)); await refresh();};
+window.addContribution=async(e,planId)=>{e.preventDefault();const f=new FormData(e.target);
+  const {error}=await sb.from("savings_contributions").insert({household_id:S.household.id,created_by:S.user.id,plan_id:planId,amount:f.get("amount")});
+  if(error)return toast(traducirError(error)); await refresh();};
+
+boot();
+</script>
+</body>
+</html>

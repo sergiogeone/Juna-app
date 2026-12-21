@@ -65,3 +65,4 @@ node tests/config.test.mjs
 They cover event mapping (all-day, timed, multi-day, yearly), timezone
 handling, token encryption, OAuth state signing and Bring! item mapping,
 with no real credentials.
+

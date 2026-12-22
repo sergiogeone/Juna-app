@@ -9,6 +9,11 @@ One household, exactly two people: the first person creates the household
 and shares an invite code; the second joins with that code. Row Level
 Security ensures only the two members can read or write their data.
 
+![Juna home screen on desktop and mobile, with demo data](docs/portfolio.png)
+
+*Screenshot with invented demo data (Alex & Marta) — no real household
+data is shown.*
+
 ## Stack
 
 - **Frontend**: vanilla HTML/CSS/JS, no build step (`index.html`), plus
